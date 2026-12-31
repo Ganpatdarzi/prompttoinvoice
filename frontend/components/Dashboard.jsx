@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { dashboardStyles } from '@/assets/dummyStyles';
 import { useAuth } from "@/context/AuthContext";
 import KpiCard from '@/components/KpiCard';
-import { EyeIcon, FileText, FileTextIcon } from "lucide-react";
+import { EyeIcon, FileTextIcon } from "lucide-react";
 import StatusBadge from '@/components/StatusBadge';
 import { API_BASE } from '@/lib/api';
 
@@ -16,10 +16,10 @@ function normalizeClient(raw) {
     return { name: raw, email: "", address: "", phone: "" };
   if (typeof raw === "object") {
     return {
-      name: raw.name ?? raw.company ?? raw.client ?? "",
-      email: raw.email ?? raw.emailAddress ?? "",
-      address: raw.address ?? "",
-      phone: raw.phone ?? raw.contact ?? "",
+      name: raw.name - raw.company - raw.client - "",
+      email: raw.email - raw.emailAddress - "",
+      address: raw.address - "",
+      phone: raw.phone - raw.contact - "",
     };
   }
   return { name: "", email: "", address: "", phone: "" };
@@ -125,7 +125,7 @@ const Dashboard = () => {
       const raw = json?.data || [];
 
       const mapped = (Array.isArray(raw) ? raw : []).map((inv) => {
-        const amountVal = Number(inv?.total ?? inv?.amount ?? 0);
+        const amountVal = Number(inv?.total - inv?.amount - 0);
         const currency = (inv?.currency || "USD").toUpperCase();
 
         return {
@@ -392,7 +392,7 @@ const Dashboard = () => {
                          className={dashboardStyles.emptyStateIcon}
                          />
                          <div className={dashboardStyles.emptyStateMessage}>
-                          No invoice yet
+                          No invoices yet
                          </div>
                          <button onClick={()=> router.push("/app/create-invoice")}
                           className={dashboardStyles.emptyStateAction}>

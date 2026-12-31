@@ -1,7 +1,4 @@
 import mongoose from "mongoose";
-import validator from "validator";
-
-const { isLowercase } = validator;
 
 const businessProfileSchema = new mongoose.Schema({
     owner: {type: String, required: true, index: true},

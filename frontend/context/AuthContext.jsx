@@ -11,6 +11,7 @@ import {
 import { API_BASE } from "@/lib/api";
 
 const TOKEN_KEY = "token";
+const USER_KEY = "auth_user";
 
 const AuthContext = createContext(null);
 
@@ -31,6 +32,26 @@ function writeStoredToken(token) {
   }
 }
 
+function readStoredUser() {
+  try {
+    const raw = localStorage.getItem(USER_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredUser(user) {
+  try {
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+    else localStorage.removeItem(USER_KEY);
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
 export function AuthProvider({ children }) {
   // Start null on both server and client render to avoid a hydration
   // mismatch (localStorage isn't available during server rendering); the
@@ -46,6 +67,7 @@ export function AuthProvider({ children }) {
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     setToken(readStoredToken());
+    setUser(readStoredUser());
     setHydrated(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -69,18 +91,22 @@ export function AuthProvider({ children }) {
         if (cancelled) return;
         if (res.ok && data.success) {
           setUser(data.user);
-        } else {
+          writeStoredUser(data.user);
+        } else if (res.status === 401 || res.status === 403) {
+          // Token is invalid/expired - clear it.
           setUser(null);
           setToken(null);
           writeStoredToken(null);
+          writeStoredUser(null);
+        } else {
+          // Transient server error: keep token and last-known user for retry.
+          setUser((prev) => prev || readStoredUser());
         }
       } catch {
-        // Never leave a stored token behind when validation could not complete:
-        // callers would otherwise keep sending a stale/unverified token.
+        // Network/transient error: keep the stored token so a temporary outage
+        // doesn't log the user out.
         if (!cancelled) {
-          setUser(null);
-          setToken(null);
-          writeStoredToken(null);
+          setUser((prev) => prev || readStoredUser());
         }
       } finally {
         if (!cancelled) setIsLoaded(true);
@@ -97,6 +123,7 @@ export function AuthProvider({ children }) {
     setToken(nextToken);
     writeStoredToken(nextToken);
     setUser(nextUser || null);
+    writeStoredUser(nextUser || null);
     setIsLoaded(true);
   }, []);
 
@@ -146,6 +173,7 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
     writeStoredToken(null);
+    writeStoredUser(null);
   }, []);
 
   // This app stores a plain JWT and has no refresh endpoint. The options arg is

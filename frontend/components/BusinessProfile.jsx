@@ -362,8 +362,8 @@ const BusinessProfile = () => {
               />
             </div>
 
-            <div>
-              <label className={businessProfileStyles.gridColSpan2}>Address</label>
+            <div className={businessProfileStyles.gridColSpan2}>
+              <label className={businessProfileStyles.label}>Address</label>
               <textarea
                 rows={3}
                 className={businessProfileStyles.textarea}

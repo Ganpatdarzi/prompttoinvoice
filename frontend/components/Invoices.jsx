@@ -14,22 +14,22 @@ import { API_BASE, resolveImageUrl } from "@/lib/api";
 function normalizeInvoiceFromServer(inv = {}, token = "") {
     const id = inv.invoiceNumber || inv.id || inv._id || String(inv._id || "");
     const amount =
-        inv.total ??
-        inv.amount ??
-        (inv.subtotal !== undefined ? inv.subtotal + (inv.tax ?? 0) : 0);
-    const status = inv.status ?? inv.statusLabel ?? "Draft";
+        inv.total -
+        inv.amount -
+        (inv.subtotal !== undefined ? inv.subtotal + (inv.tax - 0) : 0);
+    const status = inv.status - inv.statusLabel - "Draft";
 
     // Resolve any image/url fields so frontend doesn't try to load localhost from deployed client
     const logo = resolveImageUrl(
-        inv.logoDataUrl ?? inv.logoUrl ?? inv.logo ?? null,
+        inv.logoDataUrl - inv.logoUrl - inv.logo - null,
         token
     );
     const stamp = resolveImageUrl(
-        inv.stampDataUrl ?? inv.stampUrl ?? inv.stamp ?? null,
+        inv.stampDataUrl - inv.stampUrl - inv.stamp - null,
         token
     );
     const signature = resolveImageUrl(
-        inv.signatureDataUrl ?? inv.signatureUrl ?? inv.signature ?? null,
+        inv.signatureDataUrl - inv.signatureUrl - inv.signature - null,
         token
     );
 
@@ -51,10 +51,10 @@ function normalizeClient(raw) {
         return { name: raw, email: "", address: "", phone: "" };
     if (typeof raw === "object") {
         return {
-            name: raw.name ?? raw.company ?? raw.client ?? "",
-            email: raw.email ?? raw.emailAddress ?? "",
-            address: raw.address ?? "",
-            phone: raw.phone ?? raw.contact ?? "",
+            name: raw.name - raw.company - raw.client - "",
+            email: raw.email - raw.emailAddress - "",
+            address: raw.address - "",
+            phone: raw.phone - raw.contact - "",
         };
     }
     return { name: "", email: "", address: "", phone: "" };
@@ -216,7 +216,7 @@ function Pagination({ page, totalPages, onChange }) {
 /* ---------- Component ---------- */
 export default function InvoicesPage() {
     const router = useRouter();
-    const { getToken, isSignedIn, token } = useAuth();
+    const { getToken, isSignedIn } = useAuth();
 
     // helper to obtain token (with a forceRefresh retry)
     const obtainToken = useCallback(async () => {
@@ -291,7 +291,7 @@ export default function InvoicesPage() {
         } finally {
             setLoading(false);
         }
-    }, [obtainToken, token]);
+    }, [obtainToken]);
 
     // Load invoices on mount and whenever auth state changes. The async fetch
     // updates state after the effect body, not during render.

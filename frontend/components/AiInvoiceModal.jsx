@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from 'react'
 import { aiInvoiceModalStyles } from '@/assets/dummyStyles';
@@ -75,7 +75,7 @@ const AiInvoiceModal = ({ open, onClose, onGenerate, initialText = "" }) => {
             onClick={() => onClose && onClose()}
             className={aiInvoiceModalStyles.closeButton}
           >
-            ✕
+            ×
           </button>
         </div>
 

@@ -1,24 +1,22 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { navbarStyles } from '@/assets/dummyStyles';
 import { SignedOut, useAuth } from '@/context/AuthContext';
 
 const Navbar = () => {
 
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [profileOpen, setProfileOpen] = useState(false);
 
     const { isSignedIn } = useAuth();
 
     const router = useRouter();
-    const profileRef = useRef(null);
+    const pathname = usePathname();
 
     useEffect(() => {
         if (isSignedIn) {
-            const pathname = window.location.pathname || "/";
             if (
                 pathname === '/login' ||
                 pathname === '/signup' ||
@@ -28,26 +26,7 @@ const Navbar = () => {
                 router.replace("/app/dashboard");
             }
         }
-    }, [isSignedIn, router]);
-
-    useEffect(() => {
-        function onDocClick(e) {
-            if (!profileRef.current) return;
-            if (!profileRef.current.contains(e.target)) {
-                setProfileOpen(false);
-            }
-        }
-
-        if (profileOpen) {
-            document.addEventListener("mousedown", onDocClick);
-            document.addEventListener("touchstart", onDocClick);
-        }
-
-        return () => {
-            document.removeEventListener("mousedown", onDocClick);
-            document.removeEventListener("touchstart", onDocClick);
-        };
-    }, [profileOpen]);
+    }, [isSignedIn, pathname, router]);
 
     function goToAuth(page) {
         const from =
