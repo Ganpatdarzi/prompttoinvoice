@@ -1,24 +1,21 @@
-"use client";
+import Link from "next/link";
 
-import React from 'react'
-import Link from 'next/link'
-
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <div className='min-h-screen flex items-center justify-center bg-white'>
-    <div className='text-center p-8'>
-      <h1 className='text-4xl font-bold mb-2'>
-     404
-      </h1>
-      <p className='text-gray-800 mb-6'>
-       Page Not Found
-      </p>
-      <Link href='/' className='px-4 py-22 rounded-md bg-indigo-700 text-white'>
-       Go Home
-      </Link>
+    <div className="min-h-screen flex items-center justify-center bg-white px-6">
+      <div className="text-center max-w-md">
+        <p className="text-sm font-semibold text-indigo-600 mb-2">404</p>
+        <h1 className="text-4xl font-bold text-gray-900 mb-3">Page not found</h1>
+        <p className="text-gray-600 mb-8">
+          The page you are looking for doesn&apos;t exist or was moved.
+        </p>
+        <Link
+          href="/"
+          className="inline-flex items-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 transition-colors"
+        >
+          Go home
+        </Link>
+      </div>
     </div>
-    </div>
-  )
+  );
 }
-
-export default NotFound

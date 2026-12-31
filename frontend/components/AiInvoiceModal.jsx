@@ -72,10 +72,21 @@ const AiInvoiceModal = ({ open, onClose, onGenerate, initialText = "" }) => {
           </div>
 
           <button
+            type="button"
+            aria-label="Close"
             onClick={() => onClose && onClose()}
             className={aiInvoiceModalStyles.closeButton}
           >
-            ×
+            <svg
+              className="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
 
@@ -87,7 +98,7 @@ const AiInvoiceModal = ({ open, onClose, onGenerate, initialText = "" }) => {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={`eg. A person wants a logo design for her organic brand "GreenVibe."
-Quoted for $120 for 2 logo options and final delivery in PNG and vector format`}
+Quoted Rs 15,000 for 2 logo options and final delivery in PNG and vector format`}
             rows={8}
             className={aiInvoiceModalStyles.textarea}
           ></textarea>

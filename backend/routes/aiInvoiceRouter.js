@@ -79,7 +79,7 @@ ${JSON.stringify(invoiceTemplate, null, 2)}
 User input:
 ${promptText}
 
-Return JSON only.
+Return JSON only. Default currency to PKR unless the user clearly specifies another currency. For Pakistan businesses, use NTN/STRN as tax ID when relevant.
 `;
 }
 
@@ -255,7 +255,7 @@ function normalizeAiInvoice(data, promptText = "") {
     client,
     items: items.map((item, index) => ({ ...item, id: item.id || String(index + 1) })),
     taxPercent: cleanNumber(data.taxPercent ?? data.tax, { max: 100 }),
-    currency: (cleanText(data.currency, 10) || "USD").toUpperCase(),
+    currency: (cleanText(data.currency, 10) || "PKR").toUpperCase(),
     status: ["draft", "unpaid", "paid", "overdue"].includes(status)
       ? status
       : "draft",

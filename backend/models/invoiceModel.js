@@ -50,7 +50,7 @@ const invoiceSchema = new mongoose.Schema({
     fromEmail: { type: String, default: "" },
     fromAddress: { type: String, default: "" },
     fromPhone: { type: String, default: "" },
-    fromTaxId: { type: String, default: "" }, // EIN for US, VAT for Europe
+    fromTaxId: { type: String, default: "" }, // NTN / STRN for Pakistan
 
       // Client info
     client: {
@@ -65,7 +65,7 @@ const invoiceSchema = new mongoose.Schema({
         default: [],
     },
 
-    currency: { type: String, default: "USD" },
+    currency: { type: String, default: "PKR" },
     status: { type: String, enum: ["draft", "unpaid", "paid", "overdue"], default: "draft" },
 
     // FOR ASSETS HANDLE

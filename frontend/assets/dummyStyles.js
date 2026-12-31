@@ -5,7 +5,7 @@ export const aiInvoiceModalStyles = {
   modal: "responsive-modal relative max-w-3xl w-full mx-auto bg-white rounded-2xl shadow-lg p-4 sm:p-6 z-10",
   title: "inline-flex items-center gap-2 py-2 pb-4 text-gray-700  transition-all duration-200 font-medium group",
   description: "text-sm text-gray-500 mt-1",
-  closeButton: "text-gray-400 hover:text-gray-600",
+  closeButton: "p-1.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors",
   label: "block text-xs font-medium text-gray-600 mb-2",
   textarea: "w-full rounded-md border text-gray-500 border-gray-200 px-3 py-2 text-sm resize-vertical focus:ring-2 focus:ring-indigo-100",
   error: "mt-3 text-sm text-rose-600",
@@ -172,6 +172,7 @@ cardSubtitle: "text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4",
   addItemButton: "inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-600 hover:border-gray-400 hover:text-gray-700 transition-all duration-200 font-medium w-full justify-center group",
   
   // Currency & Status
+  currencyStatusGrid: "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6",
   currencyContainer: "flex flex-wrap gap-2 sm:gap-3",
   currencyButton: "flex items-center gap-3 px-4 py-3 rounded-xl border-2 transition-all duration-200 flex-1",
   currencyButtonActive1: "border-green-500 bg-green-50 text-green-700 shadow-sm",
@@ -667,7 +668,7 @@ export const heroStyles = {
   // Feature Highlights
   featuresGrid: "grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 pt-6 lg:pt-8",
   featureItem: "flex items-center gap-3 group",
-  featureIcon: "w-12 h-12 rounded-xl bg-white/80 backdrop-blur-xl border border-gray-200/60 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform duration-300",
+  featureIcon: "w-12 h-12 rounded-xl bg-white/80 backdrop-blur-xl border border-gray-200/60 flex items-center justify-center text-blue-600 shadow-lg group-hover:scale-110 transition-transform duration-300",
   featureText: "",
   featureLabel: "font-semibold text-gray-900",
   featureDesc: "text-sm text-gray-600",

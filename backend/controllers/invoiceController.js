@@ -185,7 +185,7 @@ export async function createInvoice(req, res) {
       subtotal: totals.subtotal,
       tax: totals.tax,
       total: totals.total,
-      currency: body.currency || "USD",
+      currency: body.currency || "PKR",
       status: body.status ? String(body.status).toLowerCase() : "draft",
       taxPercent,
       logoDataUrl: stripUploadToken(body.logoDataUrl || body.logo),

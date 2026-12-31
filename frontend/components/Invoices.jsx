@@ -16,20 +16,20 @@ function normalizeInvoiceFromServer(inv = {}, token = "") {
     const amount =
         inv.total -
         inv.amount -
-        (inv.subtotal !== undefined ? inv.subtotal + (inv.tax - 0) : 0);
-    const status = inv.status - inv.statusLabel - "Draft";
+        (inv.subtotal !== undefined ? inv.subtotal + (inv.tax ?? 0) : 0);
+    const status = inv.status ?? inv.statusLabel ?? "Draft";
 
     // Resolve any image/url fields so frontend doesn't try to load localhost from deployed client
     const logo = resolveImageUrl(
-        inv.logoDataUrl - inv.logoUrl - inv.logo - null,
+        inv.logoDataUrl ?? inv.logoUrl ?? inv.logo ?? null,
         token
     );
     const stamp = resolveImageUrl(
-        inv.stampDataUrl - inv.stampUrl - inv.stamp - null,
+        inv.stampDataUrl ?? inv.stampUrl ?? inv.stamp ?? null,
         token
     );
     const signature = resolveImageUrl(
-        inv.signatureDataUrl - inv.signatureUrl - inv.signature - null,
+        inv.signatureDataUrl ?? inv.signatureUrl ?? inv.signature ?? null,
         token
     );
 
@@ -51,33 +51,23 @@ function normalizeClient(raw) {
         return { name: raw, email: "", address: "", phone: "" };
     if (typeof raw === "object") {
         return {
-            name: raw.name - raw.company - raw.client - "",
-            email: raw.email - raw.emailAddress - "",
-            address: raw.address - "",
-            phone: raw.phone - raw.contact - "",
+            name: raw.name ?? raw.company ?? raw.client ?? "",
+            email: raw.email ?? raw.emailAddress ?? "",
+            address: raw.address ?? "",
+            phone: raw.phone ?? raw.contact ?? "",
         };
     }
     return { name: "", email: "", address: "", phone: "" };
 }
 
-function formatCurrency(amount = 0, currency = "USD") {
+function formatCurrency(amount = 0, currency = "PKR") {
     try {
-        if (currency === "USD") {
-            return new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "USD",
-            }).format(amount);
-        }
-        if (currency === "EUR") {
-            return new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "EUR",
-            }).format(amount);
-        }
-        return new Intl.NumberFormat("en-US", {
+        const code = (currency || "PKR").toUpperCase();
+        return new Intl.NumberFormat("en-PK", {
             style: "currency",
-            currency,
-        }).format(amount);
+            currency: code,
+            maximumFractionDigits: 2,
+        }).format(Number(amount || 0));
     } catch {
         return `${currency} ${amount}`;
     }
@@ -557,7 +547,7 @@ export default function InvoicesPage() {
                 dueDate: "",
                 client: clientPlaceholder || "",
                 items: [],
-                currency: "USD",
+                currency: "PKR",
                 status: "Draft",
                 notes: "",
                 taxPercent: 18,

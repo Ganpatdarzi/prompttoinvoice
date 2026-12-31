@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { featuresStyles } from "@/assets/dummyStyles";
 
 const FeatureCard = ({ title, desc, icon, delay = 0 }) => (
@@ -15,33 +16,17 @@ const FeatureCard = ({ title, desc, icon, delay = 0 }) => (
       <div className={featuresStyles.featureCardTextContainer}>
         <h4 className={featuresStyles.featureCardTitle}>{title}</h4>
         <p className={featuresStyles.featureCardDescription}>{desc}</p>
-
-        <div className={featuresStyles.featureCardCta}>
-          <span className={featuresStyles.featureCardCtaText}>Learn more</span>
-          <svg
-            className={featuresStyles.featureCardCtaIcon}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </div>
       </div>
     </div>
   </div>
 );
 
 const Features = () => {
+  const router = useRouter();
   const features = [
     {
       title: "AI Invoice Parsing",
-      desc: "Paste freeform text and let our advanced AI extract client details, line items, and totals into a perfectly formatted draft invoice in seconds.",
+      desc: "Paste freeform text and let AI extract client details, line items, and totals into a draft invoice in seconds.",
       icon: (
         <svg
           width="24"
@@ -62,8 +47,8 @@ const Features = () => {
       ),
     },
     {
-      title: "Smart Email Reminders",
-      desc: "Generate professional, context-aware reminder emails with one click — complete with intelligent tone selection and personalized messaging.",
+      title: "Pakistan-Ready Invoices",
+      desc: "Create invoices in PKR with GST/NTN fields, business branding, and clean totals for local clients.",
       icon: (
         <svg
           width="24"
@@ -75,14 +60,16 @@ const Features = () => {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-          <polyline points="22,6 12,13 2,6" />
+          <circle cx="12" cy="12" r="10" />
+          <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+          <line x1="9" y1="9" x2="9.01" y2="9" />
+          <line x1="15" y1="9" x2="15.01" y2="9" />
         </svg>
       ),
     },
     {
-      title: "Professional PDF Export",
-      desc: "Generate high-quality, brand-consistent PDF invoices with reliable email delivery and comprehensive tracking of all sent communications.",
+      title: "Preview & Manage",
+      desc: "Save drafts, preview invoices, update statuses, and keep your business profile ready for the next invoice.",
       icon: (
         <svg
           width="24"
@@ -123,9 +110,8 @@ const Features = () => {
           </h2>
 
           <p className={featuresStyles.subtitle}>
-            A minimal, intelligent interface that focuses on what truly matters -
-            create, send and track invoices effortlessly while maintaining professional
-            excellence.
+            A simple, focused workflow to create, manage, and preview invoices
+            without unnecessary complexity.
           </p>
         </div>
 
@@ -141,11 +127,13 @@ const Features = () => {
           ))}
         </div>
 
-        {/* bottom cta */}
         <div className={featuresStyles.bottomCtaContainer}>
-         <button className={featuresStyles.bottomCtaButton}>
-            <span>{featuresStyles.bottomCtaButtonText}</span>
-             {/* Bottom CTA */}
+          <button
+            type="button"
+            className={featuresStyles.bottomCtaButton}
+            onClick={() => router.push("/signup?from=%2Fapp%2Fcreate-invoice")}
+          >
+            <span>Start creating invoices</span>
             <svg
               className={featuresStyles.bottomCtaButtonIcon}
               fill="none"
@@ -159,7 +147,7 @@ const Features = () => {
                 d="M9 5l7 7-7 7"
               />
             </svg>
-         </button>
+          </button>
         </div>
       </div>
     </section>

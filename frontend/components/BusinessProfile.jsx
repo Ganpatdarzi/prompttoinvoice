@@ -17,13 +17,13 @@ const DEFAULT_META = {
   email: "",
   address: "",
   phone: "",
-  taxId: "", // EIN for US, VAT for Europe
+  taxId: "", // NTN / STRN for Pakistan
   logoUrl: null,
   stampUrl: null,
   signatureUrl: null,
   signatureOwnerName: "",
   signatureOwnerTitle: "",
-  defaultTaxPercent: 0, // US sales tax varies by state
+  defaultTaxPercent: 0, // GST/sales tax in Pakistan
   notes: "",
   profileId: null,
 };
@@ -99,7 +99,7 @@ const BusinessProfile = () => {
           email: data.email ?? "",
           address: data.address ?? "",
           phone: data.phone ?? "",
-          taxId: data.taxId ?? data.gst ?? "", // Support legacy GST field
+          taxId: data.taxId ?? data.gst ?? "", // Support legacy tax field
           logoUrl: data.logoUrl ?? null,
           stampUrl: data.stampUrl ?? null,
           signatureUrl: data.signatureUrl ?? null,
@@ -228,7 +228,7 @@ const BusinessProfile = () => {
           email: saved.email ?? meta.email,
           address: saved.address ?? meta.address,
           phone: saved.phone ?? meta.phone,
-          taxId: saved.taxId ?? saved.gst ?? meta.taxId, // Support legacy GST field
+          taxId: saved.taxId ?? saved.gst ?? meta.taxId, // Support legacy tax field
           logoUrl: saved.logoUrl ?? meta.logoUrl,
           stampUrl: saved.stampUrl ?? meta.stampUrl,
           signatureUrl: saved.signatureUrl ?? meta.signatureUrl,
@@ -384,12 +384,12 @@ const BusinessProfile = () => {
             </div>
 
             <div>
-              <label className={businessProfileStyles.label}>Tax ID (EIN/VAT)</label>
+              <label className={businessProfileStyles.label}>Tax ID (NTN / STRN)</label>
               <input
                 className={businessProfileStyles.input}
                 value={meta.taxId}
                 onChange={(e) => updateMeta("taxId", e.target.value)}
-                placeholder="12-3456789 (US EIN) or GB123456789 (EU VAT)"
+                placeholder="e.g. 1234567-8 (NTN) or STRN"
               />
             </div>
           </div>
@@ -509,7 +509,7 @@ const BusinessProfile = () => {
                   </div>
 
                   <p className={businessProfileStyles.taxHelpText}>
-                    This tax rate will be prefixed in new invoices. You can adjust it
+                    This tax rate will be prefilled in new invoices. You can adjust it per invoice.
                     per invoice as needed.
                   </p>
                 </div>

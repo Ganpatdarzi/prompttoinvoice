@@ -103,9 +103,9 @@ const Navbar = () => {
                                 aria-expanded={mobileOpen}
                             >
                                 <div className={navbarStyles.mobileMenuIcon}>
-                                    <span className={`${navbarStyles.mobileMenuLine1}${mobileOpen ? navbarStyles.mobileMenuLine1Open : navbarStyles.mobileMenuLine1Closed}`}></span>
-                                    <span className={`${navbarStyles.mobileMenuLine2}${mobileOpen ? navbarStyles.mobileMenuLine2Open : navbarStyles.mobileMenuLine2Closed}`}></span>
-                                    <span className={`${navbarStyles.mobileMenuLine3}${mobileOpen ? navbarStyles.mobileMenuLine3Open : navbarStyles.mobileMenuLine3Closed}`}></span>
+                                    <span className={`${navbarStyles.mobileMenuLine1} ${mobileOpen ? navbarStyles.mobileMenuLine1Open : navbarStyles.mobileMenuLine1Closed}`}></span>
+                                    <span className={`${navbarStyles.mobileMenuLine2} ${mobileOpen ? navbarStyles.mobileMenuLine2Open : navbarStyles.mobileMenuLine2Closed}`}></span>
+                                    <span className={`${navbarStyles.mobileMenuLine3} ${mobileOpen ? navbarStyles.mobileMenuLine3Open : navbarStyles.mobileMenuLine3Closed}`}></span>
                                 </div>
                             </button>
                         </div>

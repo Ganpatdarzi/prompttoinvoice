@@ -49,26 +49,16 @@ function uid() {
   }
   return Math.random().toString(36).slice(2, 9);
 }
-function currencyFmt(amount = 0, currency = "USD") {
+function currencyFmt(amount = 0, currency = "PKR") {
   try {
-    if (currency === "USD") {
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(amount);
-    }
-    if (currency === "EUR") {
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "EUR",
-      }).format(amount);
-    }
-    return new Intl.NumberFormat("en-US", {
+    const code = (currency || "PKR").toUpperCase();
+    return new Intl.NumberFormat("en-PK", {
       style: "currency",
-      currency,
-    }).format(amount);
+      currency: code,
+      maximumFractionDigits: 2,
+    }).format(Number(amount || 0));
   } catch {
-    return `${currency} ${amount}`;
+    return `${currency} ${Number(amount || 0).toFixed(2)}`;
   }
 }
 function computeTotals(items = [], taxPercent = 0) {
@@ -189,12 +179,12 @@ export default function CreateInvoice() {
       fromEmail: "",
       fromAddress: "",
       fromPhone: "",
-      fromTaxId: "", // EIN for US, VAT for Europe
+      fromTaxId: "", // NTN / STRN (Pakistan tax ID)
       client: { name: "", email: "", address: "", phone: "" },
       items: [
         { id: uid(), description: "Service / Item", qty: 1, unitPrice: 0 },
       ],
-      currency: "USD",
+      currency: "PKR",
       status: "draft",
       stampDataUrl: null,
       signatureDataUrl: null,
@@ -655,14 +645,14 @@ export default function CreateInvoice() {
         fromEmail: invoice.fromEmail || "",
         fromAddress: invoice.fromAddress || "",
         fromPhone: invoice.fromPhone || "",
-        fromTaxId: invoice.fromTaxId || invoice.fromGst || "", // Support legacy GST field
+        fromTaxId: invoice.fromTaxId || invoice.fromGst || "", // Support legacy tax field
         client: invoice.client || {},
         items: (items || []).map((it) => ({
           ...it,
           qty: Number(it.qty) || 0,
           unitPrice: Number(it.unitPrice) || 0,
         })),
-        currency: invoice.currency || "USD",
+        currency: invoice.currency || "PKR",
         status: invoice.status || "draft",
         taxPercent: Number(invoice.taxPercent ?? 0),
         subtotal: computeTotals(items, invoice.taxPercent).subtotal,
@@ -904,9 +894,27 @@ export default function CreateInvoice() {
             </label>
             <div className={createInvoiceStyles.currencyContainer}>
               <button
+                type="button"
+                onClick={() => handleCurrencyChange("PKR")}
+                className={`${createInvoiceStyles.currencyButton} ${invoice.currency === "PKR"
+                    ? createInvoiceStyles.currencyButtonActive1
+                    : createInvoiceStyles.currencyButtonInactive
+                  }`}
+              >
+                <span className={createInvoiceCustomStyles.currencySymbol}>
+                  Rs
+                </span>
+                <div className="text-left">
+                  <div className="font-medium">Pakistani Rupee</div>
+                  <div className="text-xs opacity-70">PKR</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => handleCurrencyChange("USD")}
                 className={`${createInvoiceStyles.currencyButton} ${invoice.currency === "USD"
-                    ? createInvoiceStyles.currencyButtonActive1
+                    ? createInvoiceStyles.currencyButtonActive2
                     : createInvoiceStyles.currencyButtonInactive
                   }`}
               >
@@ -916,22 +924,6 @@ export default function CreateInvoice() {
                 <div className="text-left">
                   <div className="font-medium">US Dollar</div>
                   <div className="text-xs opacity-70">USD</div>
-                </div>
-              </button>
-
-              <button
-                onClick={() => handleCurrencyChange("EUR")}
-                className={`${createInvoiceStyles.currencyButton} ${invoice.currency === "EUR"
-                    ? createInvoiceStyles.currencyButtonActive2
-                    : createInvoiceStyles.currencyButtonInactive
-                  }`}
-              >
-                <span className={createInvoiceCustomStyles.currencySymbol}>
-                  €
-                </span>
-                <div className="text-left">
-                  <div className="font-medium">Euro</div>
-                  <div className="text-xs opacity-70">EUR</div>
                 </div>
               </button>
             </div>
@@ -1056,13 +1048,13 @@ export default function CreateInvoice() {
                 />
               </div>
               <div>
-                <label className={createInvoiceStyles.label}>Tax ID (EIN/VAT)</label>
+                <label className={createInvoiceStyles.label}>Tax ID (NTN / STRN)</label>
                 <input
                   value={invoice?.fromTaxId ?? invoice?.fromGst ?? ""}
                   onChange={(e) =>
                     updateInvoiceField("fromTaxId", e.target.value)
                   }
-                  placeholder="12-3456789 (US EIN) or GB123456789 (EU VAT)"
+                  placeholder="e.g. 1234567-8 (NTN) or STRN"
                   className={createInvoiceStyles.input}
                 />
               </div>

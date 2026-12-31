@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from 'react'
-import { useRouter } from 'next/navigation';
-import { pricingStyles, pricingCardStyles } from '@/assets/dummyStyles';
-import { SignedIn, SignedOut, useAuth } from '@/context/AuthContext';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { pricingStyles, pricingCardStyles } from "@/assets/dummyStyles";
+import { SignedIn, SignedOut, useAuth } from "@/context/AuthContext";
 
 const PricingCard = ({
-   title,
+  title,
   price,
   period,
   description,
@@ -15,49 +15,48 @@ const PricingCard = ({
   isAnnual = false,
   delay = 0,
   onCtaClick,
-
 }) => (
-   <div className={`${pricingCardStyles.card} ${
-     isPopular ? pricingCardStyles.cardPopular : pricingCardStyles.cardRegular
-   }`} style={{transitionDelay: `${delay}ms`}}
-   >
+  <div
+    className={`${pricingCardStyles.card} ${
+      isPopular ? pricingCardStyles.cardPopular : pricingCardStyles.cardRegular
+    }`}
+    style={{ transitionDelay: `${delay}ms` }}
+  >
     {isPopular && (
-        <div className={pricingCardStyles.popularBadge}>
-         <div className={pricingCardStyles.popularBadgeContent}>
-            Most Popular
-         </div>
-        </div>
+      <div className={pricingCardStyles.popularBadge}>
+        <div className={pricingCardStyles.popularBadgeContent}>Most Popular</div>
+      </div>
     )}
-    {isPopular && <div className={pricingCardStyles.gradientOverlay}/>}
+    {isPopular && <div className={pricingCardStyles.gradientOverlay} />}
     <div className={pricingCardStyles.animatedBorder}></div>
 
     <div className={pricingCardStyles.content}>
-     <div className={pricingCardStyles.header}>
-       <h3 className={`${pricingCardStyles.title} ${
-         isPopular ? pricingCardStyles.titlePopular : pricingCardStyles.titleRegular
-       }`}
-       >
-       {title}
-       </h3>
-       <p className={pricingCardStyles.description}>{description}</p>
-     </div>
-     <div className={pricingCardStyles.priceContainer}>
+      <div className={pricingCardStyles.header}>
+        <h3
+          className={`${pricingCardStyles.title} ${
+            isPopular ? pricingCardStyles.titlePopular : pricingCardStyles.titleRegular
+          }`}
+        >
+          {title}
+        </h3>
+        <p className={pricingCardStyles.description}>{description}</p>
+      </div>
+      <div className={pricingCardStyles.priceContainer}>
         <div className={pricingCardStyles.priceWrapper}>
-         <span className={`${pricingCardStyles.price}${
-            isPopular ? pricingCardStyles.pricePopular : pricingCardStyles.priceRegular
-         }`}
-         >
-          {price}
-         </span>
-         {period && (
-            <span className={pricingCardStyles.period}>/{period}</span>
-         )}
+          <span
+            className={`${pricingCardStyles.price} ${
+              isPopular ? pricingCardStyles.pricePopular : pricingCardStyles.priceRegular
+            }`}
+          >
+            {price}
+          </span>
+          {period && <span className={pricingCardStyles.period}>/{period}</span>}
         </div>
         {isAnnual && (
-            <div className={pricingCardStyles.annualBadge}>Save 20% annually</div>
+          <div className={pricingCardStyles.annualBadge}>Save 20% annually</div>
         )}
-     </div>
-     <ul className={pricingCardStyles.featuresList}>
+      </div>
+      <ul className={pricingCardStyles.featuresList}>
         {features.map((feature, index) => (
           <li key={index} className={pricingCardStyles.featureItem}>
             <div
@@ -89,14 +88,11 @@ const PricingCard = ({
         ))}
       </ul>
 
-      {/* CTA area: show different button/label depending on auth state */}
       <div style={{ marginTop: 12 }}>
         <SignedIn>
           <button
             type="button"
-            onClick={() =>
-              onCtaClick && onCtaClick({ title, isPopular, isAnnual })
-            }
+            onClick={() => onCtaClick && onCtaClick({ title, isPopular, isAnnual })}
             className={`
               ${pricingCardStyles.ctaButton}
               ${
@@ -126,10 +122,7 @@ const PricingCard = ({
             type="button"
             onClick={() =>
               onCtaClick &&
-              onCtaClick(
-                { title, isPopular, isAnnual },
-                { openSignInFallback: true }
-              )
+              onCtaClick({ title, isPopular, isAnnual }, { openSignInFallback: true })
             }
             className={`
               ${pricingCardStyles.ctaButton}
@@ -144,222 +137,217 @@ const PricingCard = ({
       </div>
     </div>
 
-{isPopular && (
-    <>
-     <div className={pricingCardStyles.cornerAccent1}></div>
-     <div className={pricingCardStyles.cornerAccent2}></div>
-    </>
-)}
-    </div>
-
-)
+    {isPopular && (
+      <>
+        <div className={pricingCardStyles.cornerAccent1}></div>
+        <div className={pricingCardStyles.cornerAccent2}></div>
+      </>
+    )}
+  </div>
+);
 
 const Pricing = () => {
-    const [billingPeriod , setBillingPeriod] = useState("monthly");
-    const {isSignedIn} = useAuth();
-    const router = useRouter();
+  const [billingPeriod, setBillingPeriod] = useState("monthly");
+  const { isSignedIn } = useAuth();
+  const router = useRouter();
 
-     const plans = {
+  const plans = {
     monthly: [
       {
         title: "Starter",
-        price: "$0",
+        price: "Rs 0",
         period: "month",
-        description: "Perfect for freelancers and small projects",
+        description: "Perfect for freelancers and small businesses in Pakistan",
         features: [
           "5 invoices per month",
-          "Basic AI parsing",
-          "Standard templates",
-          "Email support",
-          "PDF export",
+          "AI invoice parsing",
+          "PKR invoicing",
+          "PDF/print-ready preview",
+          "Business profile & logo",
         ],
         isPopular: false,
-        priceId: null, // Free plan - no Stripe price ID needed
       },
       {
         title: "Professional",
-        price: "$29",
+        price: "Rs 2,999",
         period: "month",
-        description: "For growing businesses and agencies",
+        description: "For growing teams that invoice regularly",
         features: [
           "Unlimited invoices",
           "Advanced AI parsing",
           "Custom branding",
+          "GST/NTN fields",
+          "Dashboard insights",
           "Priority support",
-          "Advanced analytics",
-          "Team collaboration (3 members)",
-          "API access",
         ],
         isPopular: true,
-        priceId: "price_professional_monthly", // Replace with your Stripe Price ID
       },
       {
-        title: "Enterprise",
-        price: "$99",
+        title: "Business",
+        price: "Rs 7,999",
         period: "month",
-        description: "For large organizations with custom needs",
+        description: "For agencies and larger operations",
         features: [
           "Everything in Professional",
-          "Unlimited team members",
-          "Custom workflows",
-          "Dedicated account manager",
-          "SLA guarantee",
-          "White-label solutions",
-          "Advanced security",
+          "Team-ready workflow",
+          "Multiple business profiles (planned)",
+          "Dedicated support",
+          "Custom onboarding",
         ],
         isPopular: false,
-        priceId: "price_enterprise_monthly", // Replace with your Stripe Price ID
       },
     ],
     annual: [
       {
         title: "Starter",
-        price: "$0",
+        price: "Rs 0",
         period: "month",
-        description: "Perfect for freelancers and small projects",
+        description: "Perfect for freelancers and small businesses in Pakistan",
         features: [
           "5 invoices per month",
-          "Basic AI parsing",
-          "Standard templates",
-          "Email support",
-          "PDF export",
+          "AI invoice parsing",
+          "PKR invoicing",
+          "PDF/print-ready preview",
+          "Business profile & logo",
         ],
         isPopular: false,
         isAnnual: false,
-        priceId: null,
       },
       {
         title: "Professional",
-        price: "$24",
+        price: "Rs 2,399",
         period: "month",
-        description: "For growing businesses and agencies",
+        description: "For growing teams that invoice regularly",
         features: [
           "Unlimited invoices",
           "Advanced AI parsing",
           "Custom branding",
+          "GST/NTN fields",
+          "Dashboard insights",
           "Priority support",
-          "Advanced analytics",
-          "Team collaboration (3 members)",
-          "API access",
         ],
         isPopular: true,
         isAnnual: true,
-        priceId: "price_professional_annual", // Replace with your Stripe Price ID
       },
       {
-        title: "Enterprise",
-        price: "$79",
+        title: "Business",
+        price: "Rs 6,399",
         period: "month",
-        description: "For large organizations with custom needs",
+        description: "For agencies and larger operations",
         features: [
           "Everything in Professional",
-          "Unlimited team members",
-          "Custom workflows",
-          "Dedicated account manager",
-          "SLA guarantee",
-          "White-label solutions",
-          "Advanced security",
+          "Team-ready workflow",
+          "Multiple business profiles (planned)",
+          "Dedicated support",
+          "Custom onboarding",
         ],
         isPopular: false,
         isAnnual: true,
-        priceId: "price_enterprise_annual", // Replace with your Stripe Price ID
       },
     ],
   };
-   const currentPlans = plans[billingPeriod];
+  const currentPlans = plans[billingPeriod];
 
-   function handleCtaClick (planMeta , flags = {}) {
+  function handleCtaClick(planMeta, flags = {}) {
     const destination = "/app/create-invoice";
-    const selectedPlan = planMeta?.id || planMeta?.priceId || planMeta?.title || "";
-    if(flags.openSignInFallback || !isSignedIn){
-       const params = new URLSearchParams({ from: destination });
-       if (selectedPlan) params.set("plan", String(selectedPlan));
-       router.push(`/login?${params.toString()}`);
-       return;
+    const selectedPlan = planMeta?.title || "";
+    if (flags.openSignInFallback || !isSignedIn) {
+      const params = new URLSearchParams({ from: destination });
+      if (selectedPlan) params.set("plan", String(selectedPlan));
+      router.push(`/login?${params.toString()}`);
+      return;
     }
     router.push(destination);
-   }
+  }
 
   return (
-    <section id='pricing' className={pricingStyles.section}>
-    <div className={pricingStyles.bgElement1}></div>
-     <div className={pricingStyles.bgElement2}></div>
+    <section id="pricing" className={pricingStyles.section}>
+      <div className={pricingStyles.bgElement1}></div>
+      <div className={pricingStyles.bgElement2}></div>
       <div className={pricingStyles.bgElement3}></div>
 
       <div className={pricingStyles.container}>
         <div className={pricingStyles.headerContainer}>
-         <div className={pricingStyles.badge}>
+          <div className={pricingStyles.badge}>
             <span className={pricingStyles.badgeDot}></span>
-            <span className={pricingStyles.badgeText}>Transparent Pricing</span>
-         </div>
+            <span className={pricingStyles.badgeText}>Simple Pricing</span>
+          </div>
 
-         <h2 className={pricingStyles.title}>
-             Simple,{""}
-             <span className={pricingStyles.titleGradient}>Fair Pricing</span>
-         </h2>
-         <p className={pricingStyles.description}>
-          Start free, upgrade as you grow.No hidden fees, no surprices charges.
-         </p>
-         <div style={{marginTop: 12}} className={pricingStyles.billingToggle}>
-           <button onClick={()=> setBillingPeriod("monthly")}
-            className={`${pricingStyles.billingButton} ${
-                billingPeriod === "monthly" ? pricingStyles.billingButtonActive
-                : pricingStyles.billingButtonInactive
-            }`}
+          <h2 className={pricingStyles.title}>
+            Simple,{" "}
+            <span className={pricingStyles.titleGradient}>Fair Pricing</span>
+          </h2>
+          <p className={pricingStyles.description}>
+            Start free and upgrade as you grow. Prices shown in PKR.
+          </p>
+          <div style={{ marginTop: 12 }} className={pricingStyles.billingToggle}>
+            <button
+              onClick={() => setBillingPeriod("monthly")}
+              className={`${pricingStyles.billingButton} ${
+                billingPeriod === "monthly"
+                  ? pricingStyles.billingButtonActive
+                  : pricingStyles.billingButtonInactive
+              }`}
             >
-             Monthly
-           </button>
+              Monthly
+            </button>
 
-           <button onClick={()=> setBillingPeriod("annual")}
-            className={`${pricingStyles.billingButton} ${
-                billingPeriod === "annual" ? pricingStyles.billingButtonActive
-                : pricingStyles.billingButtonInactive
-            }`}
+            <button
+              onClick={() => setBillingPeriod("annual")}
+              className={`${pricingStyles.billingButton} ${
+                billingPeriod === "annual"
+                  ? pricingStyles.billingButtonActive
+                  : pricingStyles.billingButtonInactive
+              }`}
             >
-             Annual
-             <span className={pricingStyles.billingBadge}>Save 20%</span>
-           </button>
-         </div>
+              Annual
+              <span className={pricingStyles.billingBadge}>Save 20%</span>
+            </button>
+          </div>
         </div>
 
         <div className={pricingStyles.grid}>
-        {currentPlans.map((plan, index)=>(
-            <PricingCard key={plan.title} {...plan} delay={index * 100} onCtaClick={handleCtaClick} />
-        ))}
+          {currentPlans.map((plan, index) => (
+            <PricingCard
+              key={`${billingPeriod}-${plan.title}`}
+              {...plan}
+              delay={index * 100}
+              onCtaClick={handleCtaClick}
+            />
+          ))}
         </div>
         <div className={pricingStyles.additionalInfo}>
-         <div className={pricingStyles.featuresCard}>
+          <div className={pricingStyles.featuresCard}>
             <h3 className={pricingStyles.featuresTitle}>All plans include</h3>
             <div className={pricingStyles.featuresGrid}>
-                 {[
-                "Secure cloud storage",
+              {[
+                "Secure account access",
                 "Mobile-friendly interface",
-                "Automatic backups",
-                "Real-time notifications",
-                "Multi-currency support",
-                "Tax calculation",
+                "PKR currency support",
+                "GST/NTN tax fields",
+                "Invoice preview & print",
+                "Business profile branding",
               ].map((feature, index) => (
-                 <div key={index} className={pricingStyles.featureItem}>
-                    <div className={pricingStyles.featureDot}></div>
-                    <span>{feature}</span>
-                 </div>
+                <div key={index} className={pricingStyles.featureItem}>
+                  <div className={pricingStyles.featureDot}></div>
+                  <span>{feature}</span>
+                </div>
               ))}
-
             </div>
-         </div>
+          </div>
         </div>
 
         <div className={pricingStyles.faqCta}>
-         <p className={pricingStyles.faqText}>
-           Have  questions about pricing? {""}
-           <button className={pricingStyles.contactLink}>
-              Contact our sales team ➜
-           </button>
-         </p>
+          <p className={pricingStyles.faqText}>
+            Have questions about pricing?{" "}
+            <a className={pricingStyles.contactLink} href="mailto:support@prompttoinvoice.local">
+              Contact us
+            </a>
+          </p>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Pricing
+export default Pricing;

@@ -16,21 +16,21 @@ function normalizeClient(raw) {
     return { name: raw, email: "", address: "", phone: "" };
   if (typeof raw === "object") {
     return {
-      name: raw.name - raw.company - raw.client - "",
-      email: raw.email - raw.emailAddress - "",
-      address: raw.address - "",
-      phone: raw.phone - raw.contact - "",
+      name: raw.name ?? raw.company ?? raw.client ?? "",
+      email: raw.email ?? raw.emailAddress ?? "",
+      address: raw.address ?? "",
+      phone: raw.phone ?? raw.contact ?? "",
     };
   }
   return { name: "", email: "", address: "", phone: "" };
 }
 
-function currencyFmt(amount = 0, currency = "USD") {
+function currencyFmt(amount = 0, currency = "PKR") {
   try {
     const n = Number(amount || 0);
     return new Intl.NumberFormat(
-      "en-US",
-      { style: "currency", currency }
+      "en-PK",
+      { style: "currency", currency, currencyDisplay: "symbol", maximumFractionDigits: 2 }
     ).format(n);
   } catch {
     return `${currency} ${amount}`;
@@ -39,7 +39,7 @@ function currencyFmt(amount = 0, currency = "USD") {
 
 function sumByCurrency(invoices, predicate = () => true) {
   return invoices.filter(predicate).reduce((totals, inv) => {
-    const currency = (inv?.currency || "USD").toUpperCase();
+    const currency = (inv?.currency || "PKR").toUpperCase();
     totals[currency] = (totals[currency] || 0) + Number(inv?.amount || 0);
     return totals;
   }, {});
@@ -49,7 +49,7 @@ function formatCurrencyTotals(totals) {
   const entries = Object.entries(totals || {}).filter(
     ([currency, amount]) => currency && Number.isFinite(Number(amount))
   );
-  if (!entries.length) return currencyFmt(0, "USD");
+  if (!entries.length) return currencyFmt(0, "PKR");
   return entries.map(([currency, amount]) => currencyFmt(amount, currency)).join(" + ");
 }
 
@@ -125,8 +125,8 @@ const Dashboard = () => {
       const raw = json?.data || [];
 
       const mapped = (Array.isArray(raw) ? raw : []).map((inv) => {
-        const amountVal = Number(inv?.total - inv?.amount - 0);
-        const currency = (inv?.currency || "USD").toUpperCase();
+        const amountVal = Number(inv?.total ?? inv?.amount ?? 0);
+        const currency = (inv?.currency || "PKR").toUpperCase();
 
         return {
           ...inv,
